@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  :app-phone manifest. Spec 12.1, spec 13.2, spec 22.
+
+  The permission set is deliberately narrow. Every entry below is justified by a
+  feature that exists, and the tests in `ManifestTest` fail if the list grows
+  without one.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!--
+      Spec 13.1 / spec 13.2: Health Connect scopes are feature-specific and
+      least-privilege. The app reads heart rate and exercise sessions and writes
+      the sessions it records; it does not read sleep, nutrition, or location.
+    -->
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
+
+    <!-- Spec 13.2: the companion service posts an ongoing workout notification. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+
+    <!--
+      Spec 12.1: no Bluetooth permission is declared. TextToSpeech playback alone
+      does not justify requesting one, and Android routes media itself.
+
+      Spec 13.2: no REQUEST_IGNORE_BATTERY_OPTIMIZATIONS. The app relies on
+      supported foreground execution rather than asking to be exempted.
+
+      Spec 13.1: no location permission. No MVP feature collects route data.
+    -->
+
+    <application
+        android:allowBackup="false"
+        android:label="PulseCoach"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.PulseCoach">
+
+        <!--
+          The app's single activity. One activity rather than several, because
+          UX AD-22's shared-element transitions require a single
+          SharedTransitionLayout, which in turn requires that the destinations
+          live in one activity rather than in separate ones.
+
+          `exported = true` is required and correct here: this is the launcher
+          entry point, so the system has to be able to start it. It is the only
+          exported component in the app.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          Spec 13.2: "A foreground companion service runs only while a workout is
+          active and the phone is participating in cues/live display."
+        -->
+        <service
+            android:name="com.example.pulsecoach.phone.service.CompanionCueService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+    </application>
+</manifest>

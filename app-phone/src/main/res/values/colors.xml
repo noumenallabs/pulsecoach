@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The window background, light theme.
+
+  This exists so the window is already the right colour before Compose draws its
+  first frame. Without it, a cold start shows the platform's default window
+  background for a frame or two and then the app's own colour, which reads as a
+  flash. The value matches `PulseLightColorScheme`'s `background`; the dark
+  counterpart in `values-night/` matches the dark scheme.
+-->
+<resources>
+    <color name="pulse_window_background">#FBFAF8</color>
+</resources>

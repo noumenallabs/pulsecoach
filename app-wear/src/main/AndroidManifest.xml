@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  :app-wear manifest. Spec 13.1.
+
+  A watch workout is backed by a foreground service with the `health` service
+  type. Without it the system stops the session when the screen goes off, which
+  is exactly when the user is not looking at the watch.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.hardware.type.watch" android:required="true" />
+
+    <!-- Spec 13.1: target API 36+ uses the corresponding health permissions. -->
+    <uses-permission android:name="android.permission.health.READ_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
+
+    <!-- Spec 13.1: Wear OS 5.1 and lower compatibility still needs BODY_SENSORS. -->
+    <uses-permission android:name="android.permission.BODY_SENSORS" />
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
+    <!-- Spec 12.2: haptics and the timer must survive the screen going off. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!--
+      Spec 13.1: no location permission. "Request location only for workouts that
+      actually collect route or distance-from-location data."
+    -->
+
+    <application
+        android:allowBackup="false"
+        android:label="PulseCoach"
+        android:supportsRtl="true">
+
+        <!-- Spec 13.1: the service that owns the active workout. -->
+        <service
+            android:name="com.example.pulsecoach.wear.service.ActiveWorkoutService"
+            android:exported="false"
+            android:foregroundServiceType="health" />
+    </application>
+</manifest>

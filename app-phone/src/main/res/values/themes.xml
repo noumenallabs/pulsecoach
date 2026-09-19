@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The app theme, light configuration.
+
+  Compose draws every pixel of this app, so this theme exists for the window
+  itself rather than for widgets: a no-action-bar parent, and a window background
+  that already matches the Compose scheme so the first frame does not flash.
+
+  `Theme.Material.Light.NoActionBar` rather than an AppCompat parent, because the
+  app does not depend on AppCompat. Adding it would pull in a widget toolkit that
+  nothing in the app renders.
+-->
+<resources>
+    <style name="Theme.PulseCoach" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/pulse_window_background</item>
+    </style>
+</resources>

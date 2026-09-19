@@ -1,0 +1,68 @@
+# PulseCoach editor and style conventions.
+#
+# This file is the single declaration of the project's formatting rules. Every
+# tool reads it — the IDE, ktlint, and any agent editing the repository — so
+# conventions are stated once instead of being re-derived per file. That matters
+# more here than in a hand-written codebase: a convention that exists only in
+# reviewers' heads is a convention that drifts, and drift across files is the
+# strongest signal that code was produced a file at a time without a shared
+# standard.
+#
+# Enforced by `./gradlew ktlintCheck`, which is part of `check`.
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+max_line_length = 120
+
+[*.{kt,kts}]
+# ktlint_official is the maintained ruleset; the legacy `intellij_idea` style
+# accepts constructs ktlint now considers mistakes.
+ktlint_code_style = ktlint_official
+
+# Trailing commas on every multi-line declaration. This is not cosmetic: it
+# keeps a one-line addition from producing a two-line diff, which is what makes
+# a large diff reviewable.
+ij_kotlin_allow_trailing_comma = true
+ij_kotlin_allow_trailing_comma_on_call_site = true
+
+# Wildcard imports are banned so a reader can always see where a name came from.
+ij_kotlin_name_count_to_use_star_import = 2147483647
+ij_kotlin_name_count_to_use_star_import_for_members = 2147483647
+
+# Import order: the project's own code last, so third-party additions never
+# shuffle the lines a reviewer actually reads.
+ij_kotlin_imports_layout = *,java.**,javax.**,kotlin.**,^
+ij_kotlin_import_nested_classes = false
+
+# Spacing conventions that ktlint enforces but that are worth stating where a
+# human or an agent will see them before writing the code.
+ij_kotlin_line_break_after_multiline_when_entry = true
+
+# Composables are PascalCase by Compose convention, not by accident. Without
+# this the `function-naming` rule reports every composable in the project, which
+# is the fastest way to teach a team to ignore the linter.
+ktlint_function_naming_ignore_when_annotated_with = Composable
+
+# Enable the rulesets ktlint ships as experimental. The `compose` ruleset is the
+# reason: it catches a missing `Modifier` parameter, multiple emitters in one
+# composable, and unstable collection parameters — the three mistakes that are
+# easy to make in Compose and invisible in review.
+ktlint_experimental = enabled
+
+[*.{md,markdown}]
+# Prose files are not code; hard-wrapping them makes review diffs noisier.
+trim_trailing_whitespace = false
+max_line_length = off
+
+[*.{yml,yaml}]
+indent_size = 2
+
+[*.{xml,gradle}]
+indent_size = 4

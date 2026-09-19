@@ -1,0 +1,103 @@
+[versions]
+agp = "9.2.1"
+kotlin = "2.2.10"
+junit = "4.13.2"
+androidxCore = "1.17.0"
+androidxActivityCompose = "1.11.0"
+composeBom = "2025.09.00"
+lifecycle = "2.9.4"
+room = "2.8.1"
+wearCompose = "1.5.0"
+playServicesWearable = "19.0.0"
+# Health Services for Wear OS: 1.0.0 is the newest release. The 1.1.x line is
+# still at rc, and the MVP only needs ExerciseClient and the capability query.
+healthServices = "1.0.0"
+healthConnect = "1.1.0"
+coroutines = "1.10.2"
+serialization = "1.9.0"
+robolectric = "4.16"
+androidxTestCore = "1.7.0"
+androidxJunit = "1.3.0"
+# ktlint: the formatter and analyzer that keep style out of review. The plugin
+# version and the ktlint engine version are pinned separately because the plugin
+# supports a range of engine releases; both are resolved against maven-metadata
+# before use (see IMPLEMENTATION-PLAN.md 11.6 for why that rule exists).
+ktlintPlugin = "14.2.0"
+ktlint = "1.8.0"
+# Navigation Compose with type-safe routes (UX AD-38). Navigation 3 is still
+# alpha, and this project pins stable dependencies by policy; the plan records
+# Nav3 as a revisit trigger rather than adopting it early.
+#
+# Pinned to the 2.9 line, not 2.10. The 2.10 release requires consumers to
+# compile against API 37, and this project compiles against 36 in every module;
+# taking it would mean bumping compileSdk across the build to gain nothing the
+# navigation work needs. Verified against the AAR metadata rather than assumed:
+# `./gradlew :app-phone:checkDebugAarMetadata` names the required API level.
+navigationCompose = "2.9.8"
+# Immutable collection types. Required rather than optional: the Compose lint
+# ruleset (ktlint_experimental) rejects a `List` parameter in a composable as an
+# unstable type, and these are the types that satisfy it.
+kotlinxImmutable = "0.5.2"
+# Roborazzi: the screenshot harness Phase 1 of the UX plan names, and the remedy
+# the plan's section 8 gives for the fact that Robolectric cannot verify motion.
+# It runs on Robolectric rather than layoutlib, so it reuses this project's
+# existing `sdk=34` sandbox and its Compose test infrastructure instead of
+# introducing a second rendering path. Version verified against
+# maven-metadata.xml (1.74.0 is the newest release; the plugin marker and the
+# `roborazzi` artifact both resolve) per the project's dependency rule.
+roborazzi = "1.74.0"
+
+[libraries]
+junit = { module = "junit:junit", version.ref = "junit" }
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
+
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivityCompose" }
+androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-lifecycle-service = { module = "androidx.lifecycle:lifecycle-service", version.ref = "lifecycle" }
+
+compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+compose-ui = { module = "androidx.compose.ui:ui" }
+compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+compose-material3 = { module = "androidx.compose.material3:material3" }
+compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
+androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
+kotlinx-collections-immutable = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinxImmutable" }
+
+wear-compose-foundation = { module = "androidx.wear.compose:compose-foundation", version.ref = "wearCompose" }
+wear-compose-material3 = { module = "androidx.wear.compose:compose-material3", version.ref = "wearCompose" }
+wear-compose-ui-tooling = { module = "androidx.wear.compose:compose-ui-tooling", version.ref = "wearCompose" }
+
+play-services-wearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "playServicesWearable" }
+health-services-client = { module = "androidx.health:health-services-client", version.ref = "healthServices" }
+health-connect-client = { module = "androidx.health.connect:connect-client", version.ref = "healthConnect" }
+
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
+
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+androidx-test-core = { module = "androidx.test:core", version.ref = "androidxTestCore" }
+androidx-test-junit = { module = "androidx.test.ext:junit", version.ref = "androidxJunit" }
+
+roborazzi = { module = "io.github.takahirom.roborazzi:roborazzi", version.ref = "roborazzi" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version = "2.2.10-2.0.2" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
+roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }

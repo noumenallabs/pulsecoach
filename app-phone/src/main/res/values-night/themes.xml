@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The app theme, dark configuration.
+
+  The parent differs from the light configuration on purpose: the platform uses
+  it to decide the appearance of anything the system draws on the app's behalf,
+  and a dark window parented to a light theme gets light-mode system chrome.
+  Everything else is identical, which is why only the parent and the background
+  colour appear in this file.
+-->
+<resources>
+    <style name="Theme.PulseCoach" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/pulse_window_background</item>
+    </style>
+</resources>

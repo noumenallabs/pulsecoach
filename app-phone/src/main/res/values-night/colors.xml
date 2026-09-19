@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The window background, dark theme.
+
+  Dark is the default scheme for this app, so this is the value most users see on
+  cold start. It matches `PulseDarkColorScheme`'s `background`.
+-->
+<resources>
+    <color name="pulse_window_background">#0E1114</color>
+</resources>
